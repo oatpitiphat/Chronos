@@ -84,6 +84,24 @@
       text-transform: uppercase;
     }
 
+    .footer {
+      margin-top: 32px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.75rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .footer a {
+      display: inline-block;
+      margin-top: 8px;
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+
+    .footer a:hover { color: #ffffff; }
+    .footer a:focus-visible { outline: 2px solid #ffffff; outline-offset: 4px; }
+
     /* Mobile: wrap into 2 rows of 3 */
     @media (max-width: 599px) {
       .units {
@@ -110,10 +128,21 @@
       <div class="unit"><span id="u-mins"   class="num">00</span><span class="lbl">Minutes</span></div>
       <div class="unit"><span id="u-secs"   class="num">00</span><span class="lbl">Seconds</span></div>
     </div>
+    <footer class="footer">
+      <p>Together since <time id="start-date" datetime="2014-05-07">May 7, 2014</time></p>
+      <a href="https://github.com/oatpitiphat/Chronos">View on GitHub</a>
+    </footer>
   </div>
 
   <script>
     const START_DATE = new Date('2014-05-07T00:00:00');
+    const startDateLabel = document.getElementById('start-date');
+    startDateLabel.textContent = START_DATE.toLocaleDateString('en-US', {
+      year: 'numeric', month: 'long', day: 'numeric'
+    });
+    startDateLabel.dateTime = [START_DATE.getFullYear(),
+      String(START_DATE.getMonth() + 1).padStart(2, '0'),
+      String(START_DATE.getDate()).padStart(2, '0')].join('-');
 
     function calcElapsed(start, now) {
       let years = 0;
